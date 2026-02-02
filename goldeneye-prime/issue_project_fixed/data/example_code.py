@@ -1,4 +1,5 @@
 # Example Python code snippet
+
 def fibonacci(n):
     """Calculate Fibonacci numbers recursively."""
     if n <= 1:
