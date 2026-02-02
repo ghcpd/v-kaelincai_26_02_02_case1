@@ -1,1 +1,0 @@
-"""Secure Code Highlighter package."""
