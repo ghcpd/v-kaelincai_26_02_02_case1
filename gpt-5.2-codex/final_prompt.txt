@@ -1,0 +1,155 @@
+﻿# Bug Fix Task: Insecure Pickle Deserialization Vulnerability - Complete Implementation & Validation
+
+## Role & Objective
+
+You are a security engineer tasked with both fixing a critical pickle deserialization vulnerability in a code highlighting service AND validating that the fix works completely and correctly. You must create a secure fixed version of the project and perform comprehensive testing to ensure all security and functional requirements are met.
+
+**Bug Type**: Security Vulnerability (CWE-502: Deserialization of Untrusted Data)  
+**Severity**: CRITICAL  
+**Impact**: Arbitrary code execution, data exfiltration, system compromise
+
+## Inputs & Context
+
+**Vulnerable Project Source** - The original issue_project contains:
+- Flask web service with vulnerable pickle-based config endpoints
+- config_manager.py using pickle.loads() on untrusted data
+- Security tests that currently FAIL, proving vulnerability exists
+- Syntax highlighting service that functions correctly
+
+**Vulnerability Summary:**
+- Root Cause: pickle.loads() in src/config_manager.py deserializes untrusted data
+- Attack Vector: Malicious pickle payloads with __reduce__ enable arbitrary code execution
+- Proof: Running security tests creates pwned.txt file via RCE
+- Current State: Multiple security tests FAIL
+
+## Step-by-Step Instructions
+
+### PHASE 1: ANALYZE & PLAN
+1. Identify all pickle usage in src/config_manager.py and src/app.py
+2. Understand pickle vulnerability: __reduce__ allows arbitrary code execution
+3. Select safe replacement: JSON + JSON Schema validation
+4. Plan comprehensive test coverage for security and functionality
+
+### PHASE 2: CREATE FIXED PROJECT STRUCTURE
+Create new issue_project_fixed/ directory containing:
+- src/ with __init__.py, app.py, config_manager.py, highlighter.py
+- tests/ with __init__.py, test_security.py, test_highlighter.py
+- data/ with example_code.py
+- requirements.txt, run_tests.bat, README.md, SOLUTION.md
+
+### PHASE 3: IMPLEMENT SECURITY FIXES
+**In src/config_manager.py:**
+- Remove ALL pickle.load() and pickle.loads() calls
+- Replace with json.loads() for JSON parsing
+- Add JSON Schema validation using jsonschema library
+- Implement configuration schema with field validation
+- Add 10KB size limit to prevent DoS
+- Sanitize user IDs to prevent path traversal
+- Provide security-appropriate error messages
+
+**In src/app.py:**
+- Update endpoints to use secure config manager
+- Replace pickle-based endpoints with JSON endpoints
+- Add proper error handling for malformed JSON
+- Return appropriate error responses
+
+**Update requirements.txt:**
+- Add jsonschema for schema validation
+- Keep Flask, Pygments, pytest
+
+### PHASE 4: CREATE COMPREHENSIVE TESTS
+**Security Tests (test_security.py):**
+- Reject malicious pickle payloads
+- Verify pwned.txt is NOT created
+- Validate JSON schema enforcement
+- Accept valid JSON configs
+- Test input size limits
+- Test path traversal prevention
+- Test API endpoint protection
+- Test malformed JSON handling
+
+**Functional Tests (test_highlighter.py):**
+- Test code highlighting
+- Test config save/load
+- Test all Pygments themes
+- Test error handling
+- Test backward compatibility
+
+### PHASE 5: CREATE DOCUMENTATION
+**README.md:** Project overview, security fix summary, installation, usage, testing instructions
+**SOLUTION.md:** Problem analysis, solution approach, technical details, before/after code, testing strategy, security improvements
+
+### PHASE 6: CREATE TEST AUTOMATION
+Create run_tests.bat that:
+- Installs dependencies
+- Runs all pytest tests
+- Verifies pwned.txt doesn't exist
+- Reports success/failure clearly
+
+### PHASE 7: EXECUTE FULL VALIDATION
+1. Install all dependencies
+2. Run all tests (security + functional)
+3. Verify 100% pass rate
+4. Confirm pwned.txt doesn't exist
+5. Generate validation summary
+
+## Output Specification
+
+**Required Deliverables:**
+1. Complete issue_project_fixed/ directory with:
+   - Fixed source code (no pickle usage)
+   - Comprehensive passing test suite
+   - Complete documentation
+   - Test automation script
+
+2. **Validation Report Must Include:**
+   - Total tests executed and passed (100%)
+   - Zero test failures
+   - Zero error traces
+   - pwned.txt does NOT exist
+   - Explicit statement: "All test cases passed"
+
+## Constraints & Preferences
+
+**MUST DO:**
+- Use JSON serialization (NOT pickle)
+- Add jsonschema validation
+- Use relative paths only
+- Keep existing functionality
+- Document all changes
+- Achieve 100% test pass rate
+- Verify no pwned.txt created
+
+**MUST NOT:**
+- Modify original issue_project/
+- Use pickle for user data
+- Break existing features
+- Create new vulnerabilities
+- Skip documentation
+- Leave failing tests
+
+**Technical Requirements:**
+- Python 3.6+ compatibility
+- Flask 3.0.0 compatible
+- Pygments 2.17.2 compatible
+- pytest 7.4.3 for testing
+- jsonschema 4.20.0 for validation
+- Windows 11 compatible batch script
+
+## Quality Gates
+
+**Success Criteria:**
+- [ ] All security tests PASS
+- [ ] All functional tests PASS
+- [ ] pwned.txt does NOT exist
+- [ ] No error traces in output
+- [ ] Code follows PEP 8
+- [ ] Documentation complete
+- [ ] run_tests.bat executes without error
+
+**Final Validation Statement Required:**
+"All test cases passed successfully. The pickle deserialization vulnerability has been completely fixed by replacing pickle with safe JSON + schema validation. The project is secure and ready for deployment."
+
+---
+
+**Complete this entire workflow in a single execution pass. Deliver all files, execute all tests, and provide explicit validation summary with statement that all test cases passed.**
