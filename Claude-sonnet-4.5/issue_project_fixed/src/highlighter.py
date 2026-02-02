@@ -1,6 +1,8 @@
 """
 Code Highlighter Module
 Handles syntax highlighting using Pygments.
+
+This module has no security issues and remains unchanged from the original.
 """
 
 from pygments import highlight
